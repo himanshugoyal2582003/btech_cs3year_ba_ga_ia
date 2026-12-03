@@ -41,7 +41,13 @@ const SERVICE_OPTIONS = [
   'Website + Ordering',
 ];
 
-export function ContactFormClient({ defaultService = '' }: { defaultService?: string }) {
+export function ContactFormClient({
+  defaultService = '',
+  compact = false,
+}: {
+  defaultService?: string;
+  compact?: boolean;
+}) {
   const [form, setForm] = useState({
     name: '',
     email: '',
@@ -119,8 +125,22 @@ export function ContactFormClient({ defaultService = '' }: { defaultService?: st
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="rounded-3xl border border-border bg-surface p-7 sm:p-10"
+      className={
+        compact
+          ? 'rounded-3xl border border-ember/35 bg-surface/90 p-6 shadow-ember backdrop-blur-xl'
+          : 'rounded-3xl border border-border bg-surface p-7 sm:p-10'
+      }
     >
+      {compact && (
+        <div className="mb-4">
+          <span className="text-[11px] font-bold uppercase tracking-widest text-ember-flame">
+            Quick Project Brief
+          </span>
+          <h2 className="mt-1 font-display text-xl font-bold text-ink">
+            Start your build today
+          </h2>
+        </div>
+      )}
       {successMsg && (
         <div
           role="status"
@@ -260,7 +280,7 @@ export function ContactFormClient({ defaultService = '' }: { defaultService?: st
         <textarea
           id="contact-message"
           name="message"
-          rows={5}
+          rows={compact ? 3 : 5}
           value={form.message}
           onChange={handleChange}
           placeholder="Tell us about your product, goals, and target launch timeline..."

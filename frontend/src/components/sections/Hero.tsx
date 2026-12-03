@@ -3,6 +3,7 @@
 import { motion, useReducedMotion } from 'framer-motion';
 import Link from 'next/link';
 import { ArrowDown, ArrowRight, ArrowUpRight } from 'lucide-react';
+import { ContactFormClient } from '@/components/contact/ContactFormClient';
 
 function EmberPlanet() {
   return (
@@ -47,6 +48,15 @@ export function Hero() {
           <Link href="/work" className="hero-primary">Explore our work <ArrowRight size={15} /></Link>
           <Link href="/services" className="hero-secondary">What we do <ArrowUpRight size={14} /></Link>
         </div>
+      </motion.div>
+
+      <motion.div
+        initial={reduceMotion ? false : { opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.7, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+        className="relative z-10 mx-auto mt-10 w-full max-w-xl px-4 sm:px-0 lg:ml-auto lg:mr-12 lg:mt-0 lg:max-w-md"
+      >
+        <ContactFormClient compact />
       </motion.div>
 
       <div className="hero-footer" aria-hidden="true">
