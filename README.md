@@ -1,12 +1,13 @@
 # The Angaar Labs Website — PS 15
 
 ## Architecture
-The project is split into two independent applications:
+The repository contains a backend and two frontend applications:
 - **`frontend/`**: Next.js 15 (App Router), TypeScript, Tailwind CSS, Framer Motion, Lucide Icons.
+- **`k_frontend/`**: Imported standalone React/Vite frontend connected to the same API.
 - **`backend/`**: Node.js, Express, MongoDB (Mongoose), Zod validation, JWT authentication, bcryptjs, Helmet, CORS, Express Rate Limit, and Nodemailer.
 
 ## Tech Stack
-- **Frontend**: Next.js 15, React 19, TypeScript, Tailwind CSS, Framer Motion, Lucide React, Zod
+- **Frontend**: Next.js 15 and React/Vite, React 19, TypeScript, Tailwind CSS, Framer Motion, Lucide React, Zod
 - **Backend**: Node.js, Express 4, Mongoose 8, Zod, bcryptjs, jsonwebtoken, helmet, cors, express-rate-limit, nodemailer
 - **Database**: MongoDB (Local or MongoDB Atlas)
 
@@ -38,6 +39,12 @@ The visual language embodies "angaari" — fiery, bold, high-contrast, and premi
    cp .env.example .env.local
    npm run dev            # Starts Next.js at http://localhost:3000
    ```
+3. **Imported Vite frontend (`k_frontend/`)**
+   ```bash
+   npm ci --prefix k_frontend
+   npm run dev --prefix k_frontend  # Starts Vite at http://localhost:5173
+   ```
+   Vite proxies API requests to the backend at `http://localhost:5000`. For deployment, set `VITE_API_URL` to the backend API base URL ending in `/api/v1` and allow the deployed frontend origin in `backend/.env` via `CORS_ORIGIN`.
 
 ## Test Credentials
 - **Admin CMS (`/admin`)**: `admin@demo.com` / `Admin@123` (role: `ADMIN`)
