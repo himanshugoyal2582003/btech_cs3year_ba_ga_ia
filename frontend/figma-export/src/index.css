@@ -254,8 +254,7 @@
 
 h1,
 h2,
-h3,
-blockquote {
+h3 {
   font-family: "Manrope", sans-serif;
 }
 
@@ -276,8 +275,7 @@ blockquote {
 }
 .hero em,
 .proof em,
-.contact em,
-blockquote em {
+.contact em {
   color: var(--ember);
   font-style: italic;
   font-weight: 500;
@@ -877,9 +875,6 @@ blockquote em {
   font-size: clamp(38px, 4vw, 62px);
   letter-spacing: -0.06em;
 }
-.stats sup {
-  font-size: 0.38em;
-}
 .stats span {
   display: block;
   margin-top: 7px;
@@ -980,17 +975,11 @@ blockquote em {
   line-height: 1.65;
 }
 
-.testimonial {
+.studio-note {
   text-align: center;
   background: #11100e;
 }
-.quote-mark {
-  color: var(--ember);
-  font-family: Georgia, serif;
-  font-size: 88px;
-  line-height: 0.8;
-}
-blockquote {
+.studio-note h2 {
   max-width: 960px;
   margin: 25px auto 45px;
   font-size: clamp(34px, 5vw, 70px);
@@ -998,7 +987,7 @@ blockquote {
   letter-spacing: -0.05em;
   font-weight: 500;
 }
-.quote-by {
+.studio-note-caption {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1008,7 +997,7 @@ blockquote {
   text-transform: uppercase;
   letter-spacing: 0.14em;
 }
-.quote-by i {
+.studio-note-caption i {
   width: 22px;
   height: 1px;
   background: var(--ember);
@@ -1402,10 +1391,10 @@ footer > p {
   .process-list p {
     grid-column: 2;
   }
-  blockquote {
+  .studio-note h2 {
     font-size: 35px;
   }
-  .quote-by {
+  .studio-note-caption {
     align-items: flex-start;
     flex-direction: column;
     gap: 8px;

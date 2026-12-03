@@ -4,19 +4,19 @@ const services = [
   {
     number: "01",
     title: "Digital experiences",
-    copy: "High-converting websites with a sharp point of view and a seamless path from curiosity to action.",
+    copy: "Websites and digital experiences shaped around your brand, audience and business goals.",
     tags: ["Strategy", "UX/UI", "Motion"],
   },
   {
     number: "02",
     title: "Product engineering",
-    copy: "Fast, resilient products and platforms built to solve the hard parts—and scale when you do.",
+    copy: "Digital products and platforms developed around product requirements and integrations.",
     tags: ["React", "Commerce", "CMS"],
   },
   {
     number: "03",
     title: "Brand systems",
-    copy: "Distinct identities, visual languages and digital toolkits that make every interaction feel unmistakably you.",
+    copy: "Visual identities, art direction and digital assets for consistent brand expression.",
     tags: ["Identity", "Art direction", "Systems"],
   },
 ];
@@ -24,29 +24,36 @@ const services = [
 const projects = [
   {
     title: "Aether Habitat",
-    type: "Real estate · Digital flagship",
+    type: "Concept study · Real estate · Digital flagship",
     className: "project-aether",
     mark: "A",
   },
   {
     title: "Kōhī Culture",
-    type: "Hospitality · Commerce",
+    type: "Concept study · Hospitality · Commerce",
     className: "project-kohi",
     mark: "K",
   },
   {
     title: "Nova Health",
-    type: "Healthcare · Product",
+    type: "Concept study · Healthcare · Product",
     className: "project-nova",
     mark: "N",
   },
 ];
 
+const mobileNavigation = [
+  { label: "Work", href: "#work" },
+  { label: "Services", href: "#services" },
+  { label: "Studio", href: "#about" },
+  { label: "Contact", href: "#contact" },
+] as const;
+
 const process = [
-  ["01", "Ignite", "We uncover the ambition, audience and opportunity."],
-  ["02", "Shape", "We turn strategy into a distinctive creative system."],
-  ["03", "Build", "We engineer every interaction with care and velocity."],
-  ["04", "Launch", "We release, learn and keep the momentum alive."],
+  ["01", "Ignite", "Align on the goals, audience and project scope."],
+  ["02", "Shape", "Define the strategy and creative direction."],
+  ["03", "Build", "Design and develop the agreed experience."],
+  ["04", "Launch", "Prepare the release and outline next steps."],
 ];
 
 function Arrow({ diagonal = false }: { diagonal?: boolean }) {
@@ -125,9 +132,9 @@ export default function App() {
       </header>
 
       <div className={`mobile-menu ${menuOpen ? "mobile-menu-open" : ""}`}>
-        {["Work", "Services", "Studio", "Contact"].map((item) => (
-          <a key={item} href={`#${item.toLowerCase()}`} onClick={() => setMenuOpen(false)}>
-            {item}
+        {mobileNavigation.map(({ label, href }) => (
+          <a key={label} href={href} onClick={() => setMenuOpen(false)}>
+            {label}
           </a>
         ))}
       </div>
@@ -139,7 +146,7 @@ export default function App() {
           <div className="ambient ambient-two" />
           <div className="hero-copy">
             <div className="eyebrow">
-              <span /> Independent creative studio · India / Worldwide
+              <span /> Creative studio · Strategy / Design / Technology
             </div>
             <h1>
               <span>We build</span>
@@ -147,7 +154,7 @@ export default function App() {
                 digital <em>fire.</em>
               </span>
             </h1>
-            <p>Strategy, design and technology for brands ready to burn brighter than the rest.</p>
+            <p>Strategy, design and technology for digital experiences and brand systems.</p>
             <div className="hero-actions">
               <a className="button button-primary" href="#work">
                 Explore our work <Arrow />
@@ -167,7 +174,7 @@ export default function App() {
           </div>
         </section>
 
-        <section className="ticker" aria-label="Industries we serve">
+        <section className="ticker" aria-label="Industry concepts">
           <div>
             {[0, 1].map((repeat) => (
               <span key={repeat}>
@@ -189,8 +196,8 @@ export default function App() {
               </h2>
             </div>
             <p>
-              We work at the intersection of brand, experience and technology—creating work that
-              moves people and business forward.
+              We connect brand, experience and technology across digital platforms and customer
+              touchpoints.
             </p>
           </div>
           <div className="service-list">
@@ -220,15 +227,15 @@ export default function App() {
         <section className="work section-pad" id="work">
           <div className="section-head work-head">
             <div>
-              <span className="kicker">Selected work</span>
+              <span className="kicker">Concept work</span>
               <h2>
-                Built to be
+                Concept
                 <br />
-                remembered.
+                directions.
               </h2>
             </div>
-            <a className="text-link" href="#all-work">
-              View all projects <Arrow diagonal />
+            <a className="text-link" href="#contact">
+              Discuss a project <Arrow diagonal />
             </a>
           </div>
           <div className="project-grid">
@@ -267,38 +274,34 @@ export default function App() {
           <div className="proof-copy">
             <span className="kicker">Why Angaar</span>
             <h2>
-              Small team.
+              Strategy, design,
               <br />
-              Serious <em>impact.</em>
+              and technology.
             </h2>
             <p>
-              No layers of account management. No diluted thinking. Just senior talent, obsessing
-              over the details that turn good ideas into exceptional experiences.
+              Brand systems, digital experiences and product engineering, shaped around each
+              project.
             </p>
             <a className="button button-light" href="#contact">
-              Meet the studio <Arrow />
+              Start a conversation <Arrow />
             </a>
           </div>
           <div className="stats">
             <div>
-              <strong>
-                24<sup>+</sup>
-              </strong>
-              <span>Projects shipped</span>
+              <strong>01</strong>
+              <span>Digital experiences</span>
             </div>
             <div>
-              <strong>08</strong>
-              <span>Industries explored</span>
+              <strong>02</strong>
+              <span>Product engineering</span>
             </div>
             <div>
-              <strong>
-                4.9<sup>/5</sup>
-              </strong>
-              <span>Partner rating</span>
+              <strong>03</strong>
+              <span>Brand systems</span>
             </div>
             <div>
-              <strong>11</strong>
-              <span>Awards & features</span>
+              <strong>04</strong>
+              <span>Strategy & direction</span>
             </div>
           </div>
         </section>
@@ -326,16 +329,19 @@ export default function App() {
           </div>
         </section>
 
-        <section className="testimonial section-pad">
-          <div className="quote-mark">“</div>
-          <blockquote>
-            Angaar didn't just make us look better. They changed how people <em>feel</em> about our
-            brand.
-          </blockquote>
-          <div className="quote-by">
-            <span>Sample partner testimonial</span>
+        <section className="studio-note section-pad">
+          <span className="kicker">Studio disciplines</span>
+          <h2>
+            Strategy, design
+            <br />
+            and technology.
+          </h2>
+          <div className="studio-note-caption">
+            <span>Brand systems</span>
             <i />
-            <span>Founder, Growth Company</span>
+            <span>Digital experiences</span>
+            <i />
+            <span>Product engineering</span>
           </div>
         </section>
 
@@ -347,9 +353,9 @@ export default function App() {
           </div>
           <span className="kicker">Have something in mind?</span>
           <h2>
-            Let's make it
+            Let's discuss your
             <br />
-            <em>impossible to ignore.</em>
+            <em>next digital experience.</em>
           </h2>
           <a className="button button-dark" href="mailto:hello@angaarlabs.com">
             Start a project <Arrow diagonal />
@@ -369,9 +375,9 @@ export default function App() {
           </span>
         </a>
         <p>
-          Independent creative studio.
+          Strategy · Design · Technology.
           <br />
-          India · Working worldwide.
+          Brand and digital experiences.
         </p>
         <div className="footer-links">
           <a href="#work">Instagram</a>
