@@ -21,6 +21,8 @@ const enquirySchema = new mongoose.Schema(
   { timestamps: true }
 );
 
+enquirySchema.index({ createdAt: -1 });
+
 module.exports = {
   Enquiry: mongoose.model('Enquiry', enquirySchema),
   ENQUIRY_STATUSES,

@@ -54,6 +54,7 @@ const projectSchema = new mongoose.Schema(
 );
 
 projectSchema.index({ title: 'text', summary: 'text', clientName: 'text' });
+projectSchema.index({ isPublished: 1, order: 1, createdAt: -1 });
 
 module.exports = {
   Project: mongoose.model('Project', projectSchema),

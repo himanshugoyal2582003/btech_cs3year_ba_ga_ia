@@ -5,6 +5,8 @@ const { escapeHtml } = require('../src/utils/html');
 const errorHandler = require('../src/middlewares/errorHandler');
 const jwt = require('jsonwebtoken');
 const { authenticate } = require('../src/middlewares/auth');
+const { Enquiry } = require('../src/models/Enquiry');
+const { Project } = require('../src/models/Project');
 
 test('escapeRegex treats search terms as literal text', () => {
   assert.equal(escapeRegex('foo.*(bar)'), 'foo\\.\\*\\(bar\\)');
@@ -61,6 +63,18 @@ test('authenticate rejects tokens with a non-HS256 algorithm', () => {
   if (previousSecret === undefined) delete process.env.JWT_SECRET;
   else process.env.JWT_SECRET = previousSecret;
   assert.equal(error.code, 'INVALID_TOKEN');
+});
+
+test('models define indexes for their default list sort patterns', () => {
+  assert.ok(Enquiry.schema.indexes().some(([index]) => index.createdAt === -1));
+  assert.ok(
+    Project.schema
+      .indexes()
+      .some(
+        ([index]) =>
+          index.isPublished === 1 && index.order === 1 && index.createdAt === -1
+      )
+  );
 });
 
 function runErrorHandler(error) {
