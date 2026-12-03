@@ -17,7 +17,6 @@
 
 ## Tech Stack
 - **Frontend (`frontend/`)**: Next.js 15 (App Router), React 19, TypeScript, Tailwind CSS, Framer Motion, Lucide React, Zod
-- **Frontend (`k_frontend/`)**: Imported standalone React 19 / Vite app, Framer Motion, Lucide React
 - **Backend (`backend/`)**: Node.js, Express 4, Mongoose 8, Zod, bcryptjs, jsonwebtoken, Helmet, CORS, Express Rate Limit
 - **Database**: MongoDB Atlas
 - **Integrations**:
@@ -70,6 +69,7 @@ paper/
 ---
 
 ## Local Setup
+
 ### 1. Backend Setup
 ```bash
 cd backend
@@ -79,20 +79,13 @@ npm run seed                   # Seeds admin user + 7 sample projects + 2 sample
 npm run dev                    # Starts API at http://localhost:5000/api/v1 and @AngaarLabsBot
 ```
 
-### 2. Next.js Frontend Setup
+### 2. Frontend Setup
 ```bash
 cd frontend
 npm install
 cp .env.example .env.local     # NEXT_PUBLIC_API_URL=http://localhost:5000/api/v1
 npm run dev                    # Starts Next.js at http://localhost:3000
 ```
-
-### 3. Imported Vite Frontend Setup
-```bash
-npm ci --prefix k_frontend
-npm run dev --prefix k_frontend  # Starts Vite at http://localhost:5173
-```
-Vite proxies local API requests to `http://localhost:5000`. For a separately hosted frontend, set `VITE_API_URL` to the backend API base URL ending in `/api/v1` and allow the deployed frontend origin in `backend/.env` via `CORS_ORIGIN`.
 
 ---
 
