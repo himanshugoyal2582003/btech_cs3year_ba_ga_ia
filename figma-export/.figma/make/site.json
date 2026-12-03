@@ -1,0 +1,14 @@
+{
+  "title": "The Angaar Labs | Independent Creative Studio",
+  "description": "Strategy, design and technology for brands ready to burn brighter. An independent creative studio based in India, working worldwide.",
+  "language": "en",
+  "icons": {
+    "icon": "/favicon.png"
+  },
+  "robots": {
+    "index": true
+  },
+  "accessibility": {
+    "addBypassLinks": true
+  }
+}

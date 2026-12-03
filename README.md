@@ -39,6 +39,17 @@ The visual language embodies "angaari" — fiery, bold, high-contrast, and premi
    npm run dev            # Starts Next.js at http://localhost:3000
    ```
 
+## Standalone Figma Export
+`figma-export/` contains the original React + Vite + TypeScript export. It is kept separate from the production `frontend/` Next.js app and does not replace or modify the backend.
+
+```bash
+cd figma-export
+npx --yes pnpm@10.34.3 install --frozen-lockfile
+npx --yes pnpm@10.34.3 dev
+```
+
+The Vite preview runs at `http://localhost:8443` by default. This folder can be run on its own; its dependencies and lockfile are independent of `frontend/` and `backend/`.
+
 ## Test Credentials
 - **Admin CMS (`/admin`)**: `admin@demo.com` / `Admin@123` (role: `ADMIN`)
 
