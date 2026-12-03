@@ -3,6 +3,8 @@ const assert = require('node:assert/strict');
 const { escapeRegex } = require('../src/utils/search');
 const { escapeHtml } = require('../src/utils/html');
 const errorHandler = require('../src/middlewares/errorHandler');
+const jwt = require('jsonwebtoken');
+const { authenticate } = require('../src/middlewares/auth');
 
 test('escapeRegex treats search terms as literal text', () => {
   assert.equal(escapeRegex('foo.*(bar)'), 'foo\\.\\*\\(bar\\)');
@@ -34,6 +36,31 @@ test('errorHandler returns 413 for oversized request bodies', () => {
       error: { code: 'PAYLOAD_TOO_LARGE', message: 'Request body exceeds the allowed size' },
     },
   });
+});
+
+test('authenticate fails closed when JWT_SECRET is missing', () => {
+  const previousSecret = process.env.JWT_SECRET;
+  delete process.env.JWT_SECRET;
+  let error;
+  authenticate({ headers: { authorization: 'Bearer token' } }, {}, (value) => {
+    error = value;
+  });
+  if (previousSecret !== undefined) process.env.JWT_SECRET = previousSecret;
+  assert.equal(error.statusCode, 500);
+  assert.equal(error.code, 'AUTH_NOT_CONFIGURED');
+});
+
+test('authenticate rejects tokens with a non-HS256 algorithm', () => {
+  const previousSecret = process.env.JWT_SECRET;
+  process.env.JWT_SECRET = 'test-secret';
+  const token = jwt.sign({ sub: 'user-id' }, 'test-secret', { algorithm: 'HS384' });
+  let error;
+  authenticate({ headers: { authorization: `Bearer ${token}` } }, {}, (value) => {
+    error = value;
+  });
+  if (previousSecret === undefined) delete process.env.JWT_SECRET;
+  else process.env.JWT_SECRET = previousSecret;
+  assert.equal(error.code, 'INVALID_TOKEN');
 });
 
 function runErrorHandler(error) {

@@ -8,9 +8,18 @@ function authenticate(req, _res, next) {
   }
 
   const token = authHeader.slice(7).trim();
+  const secret = process.env.JWT_SECRET;
+  if (!secret) {
+    return next(
+      new AppError(500, 'AUTH_NOT_CONFIGURED', 'Authentication is not configured on the server')
+    );
+  }
+
   try {
-    const secret = process.env.JWT_SECRET || 'dev-angaar-secret-change-me';
-    const payload = jwt.verify(token, secret);
+    const payload = jwt.verify(token, secret, { algorithms: ['HS256'] });
+    if (!payload || typeof payload !== 'object' || typeof payload.sub !== 'string') {
+      throw new Error('Invalid token claims');
+    }
     req.user = payload;
     return next();
   } catch {
@@ -24,9 +33,16 @@ function optionalAuthenticate(req, _res, next) {
     return next();
   }
   const token = authHeader.slice(7).trim();
+  const secret = process.env.JWT_SECRET;
+  if (!secret) {
+    return next();
+  }
+
   try {
-    const secret = process.env.JWT_SECRET || 'dev-angaar-secret-change-me';
-    req.user = jwt.verify(token, secret);
+    const payload = jwt.verify(token, secret, { algorithms: ['HS256'] });
+    if (payload && typeof payload === 'object' && typeof payload.sub === 'string') {
+      req.user = payload;
+    }
   } catch {
     // Ignore invalid optional token for public routes
   }

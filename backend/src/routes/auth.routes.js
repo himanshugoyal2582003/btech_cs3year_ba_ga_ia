@@ -32,6 +32,11 @@ const loginSchema = z.object({
 router.post('/login', authLimiter, validateBody(loginSchema), async (req, res, next) => {
   try {
     const { email, password } = req.validatedBody;
+    const secret = process.env.JWT_SECRET;
+    if (!secret) {
+      throw new AppError(500, 'AUTH_NOT_CONFIGURED', 'Authentication is not configured on the server');
+    }
+
     const user = await User.findOne({ email: email.toLowerCase() });
     if (!user) {
       throw new AppError(401, 'INVALID_CREDENTIALS', 'Invalid email or password');
@@ -42,7 +47,6 @@ router.post('/login', authLimiter, validateBody(loginSchema), async (req, res, n
       throw new AppError(401, 'INVALID_CREDENTIALS', 'Invalid email or password');
     }
 
-    const secret = process.env.JWT_SECRET || 'dev-angaar-secret-change-me';
     const expiresIn = process.env.JWT_EXPIRES_IN || '7d';
     const accessToken = jwt.sign(
       { sub: user._id.toString(), email: user.email, role: user.role, name: user.name },
