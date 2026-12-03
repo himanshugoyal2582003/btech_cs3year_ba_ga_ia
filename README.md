@@ -1,43 +1,91 @@
 # The Angaar Labs Website — PS 15
 
-## Architecture
-The project is split into two independent applications:
-- **`frontend/`**: Next.js 15 (App Router), TypeScript, Tailwind CSS, Framer Motion, Lucide Icons.
-- **`backend/`**: Node.js, Express, MongoDB (Mongoose), Zod validation, JWT authentication, bcryptjs, Helmet, CORS, Express Rate Limit, and Nodemailer.
+> Flagship studio website, portfolio CMS, Brevo email pipeline, Gemini AI Concierge, and `@AngaarLabsBot` Telegram assistant for **The Angaar Labs**.
+
+## Team
+| Name | Roll No. | GitHub | Primary responsibility |
+|------|----------|--------|------------------------|
+| Himanshu Goyal | — | [@himanshugoyal2582003](https://github.com/himanshugoyal2582003) | Full-Stack Architecture, UI/Motion, Backend, AI & Bot |
+
+## Live Links
+- **Frontend**: `http://localhost:3000` (deploy on Vercel / Netlify)
+- **Backend API**: `http://localhost:5000/api/v1` (deploy on Render / Railway)
+- **Telegram Bot**: [`t.me/AngaarLabsBot`](https://t.me/AngaarLabsBot)
+- **Repository**: [btech_cs3year_ba_ga_ia](https://github.com/himanshugoyal2582003/btech_cs3year_ba_ga_ia)
+
+---
 
 ## Tech Stack
-- **Frontend**: Next.js 15, React 19, TypeScript, Tailwind CSS, Framer Motion, Lucide React, Zod
-- **Backend**: Node.js, Express 4, Mongoose 8, Zod, bcryptjs, jsonwebtoken, helmet, cors, express-rate-limit, nodemailer
-- **Database**: MongoDB (Local or MongoDB Atlas)
+- **Frontend (`frontend/`)**: Next.js 15 (App Router), React 19, TypeScript, Tailwind CSS, Framer Motion, Lucide React, Zod
+- **Backend (`backend/`)**: Node.js, Express 4, Mongoose 8, Zod, bcryptjs, jsonwebtoken, Helmet, CORS, Express Rate Limit
+- **Database**: MongoDB Atlas
+- **Integrations**:
+  - **Brevo REST API** (`https://api.brevo.com/v3/smtp/email`) for studio lead alerts & client auto-replies
+  - **Google Gemini (`gemini-3.5-flash-lite`)** (`generativelanguage.googleapis.com`) with Function Calling + resilient fallback
+  - **Telegram Bot API** (`@AngaarLabsBot`) via long-polling
+
+---
 
 ## Features
 - [x] Dark-first **"angaari"** design system (`#0C0A09`, `#1A1614`, `#F2660A`, `#FF8A1E`, `#FACC15`) + Light/Dark theme toggle
-- [x] Signature full-viewport Hero with interactive 60fps HTML5 canvas embers & word-by-word Framer Motion reveal
-- [x] Complete Information Architecture: `/`, `/about`, `/story`, `/work`, `/work/[slug]`, `/services`, `/contact`, `/admin`, plus custom `404`, `sitemap.xml`, and `robots.txt`
-- [x] Filterable portfolio grid by industry + live search + full case study pages
-- [x] Working Contact Enquiry form with client + server Zod validation, rate-limiting, MongoDB persistence, and Nodemailer notification
-- [x] Admin CMS (`/admin`) with JWT authentication to create/publish/feature/delete projects and manage enquiries
+- [x] Full-viewport Hero with 60fps HTML5 canvas embers & word-by-word Framer Motion reveal
+- [x] Complete Information Architecture: `/`, `/about`, `/story`, `/work`, `/work/[slug]`, `/services`, `/contact`, `/admin`, custom `404`, `sitemap.xml`, and `robots.txt`
+- [x] Filterable portfolio grid by industry (`REAL_ESTATE`, `CAFE`, `CLOTHING`, `HEALTHCARE`, `CRM`, `ECOMMERCE`, `OTHER`) + search + full case study detail pages
+- [x] Working Contact Enquiry form with client + server Zod validation, rate limiting, MongoDB persistence, and Brevo email notifications (including **Preferred Timing** & **Requirements**)
+- [x] Floating **Angaar AI Concierge** widget (`Ask Angaar AI`) with **AI Chat** and embedded **Book / Contact** form
+- [x] **Telegram Bot (`@AngaarLabsBot`)** connected to the same Gemini AI + MongoDB + Brevo pipeline
+- [x] **Admin CMS (`/admin`)** with JWT authentication to create, publish/unpublish, feature, and delete projects, plus review/update enquiry statuses
 - [x] Newsletter signup (`POST /api/v1/newsletter`) in the footer
 
+---
+
 ## Design Note
-The visual language embodies "angaari" — fiery, bold, high-contrast, and premium. We paired a deep charcoal base (`#0C0A09`) and warm surface (`#1A1614`) with glowing ember accents (`#F2660A` / `#FF8A1E`) and `Space Grotesk` + `Inter` typography. Motion is restricted to `transform` and `opacity` at 60fps with full `prefers-reduced-motion` support.
+The visual language embodies **"angaari"** — fiery, bold, high-contrast, and premium. We paired a deep charcoal base (`#0C0A09`) and warm surface (`#1A1614`) with glowing ember accents (`#F2660A` / `#FF8A1E`) and `Space Grotesk` + `Inter` typography. Motion animates only `transform` and `opacity` at 60fps and respects `prefers-reduced-motion`.
+
+---
+
+## Architecture
+```text
+paper/
+├── frontend/                  # Next.js 15 App Router (port 3000)
+│   ├── src/app/               # /, /about, /story, /work, /work/[slug], /services, /contact, /admin
+│   ├── src/components/        # Hero, HomeSections, Navbar, Footer, AiConcierge, ProjectCard, UI tokens
+│   ├── src/content/           # Studio copy & fallback sample projects
+│   └── src/lib/               # Typed API client & types
+└── backend/                   # Express + MongoDB API (port 5000)
+    └── src/
+        ├── bot/               # Telegram bot (@AngaarLabsBot) long-polling handler
+        ├── config/            # MongoDB connection
+        ├── middlewares/       # JWT auth, role guard, Zod validator, central error handler
+        ├── models/            # Project, Enquiry, User, Newsletter schemas
+        ├── routes/            # /auth, /contact, /projects, /enquiries, /newsletter, /ai
+        ├── seed/              # Database seeder (admin + 7 sample projects + sample enquiries)
+        ├── services/          # Shared Gemini AI Concierge + function-calling tools
+        └── utils/             # Brevo transactional mailer & API response helpers
+```
+
+---
 
 ## Local Setup
-1. **Backend setup**
-   ```bash
-   cd backend
-   npm install
-   cp .env.example .env   # Configure MONGODB_URI and JWT_SECRET
-   npm run seed           # Seeds admin user + 7 sample projects + sample enquiries
-   npm run dev            # Starts API at http://localhost:5000/api/v1
-   ```
-2. **Frontend setup**
-   ```bash
-   cd frontend
-   npm install
-   cp .env.example .env.local
-   npm run dev            # Starts Next.js at http://localhost:3000
-   ```
+
+### 1. Backend Setup
+```bash
+cd backend
+npm install
+cp .env.example .env           # Fill MONGODB_URI, JWT_SECRET, BREVO_*, GEMINI_API_KEY, TELEGRAM_BOT_TOKEN
+npm run seed                   # Seeds admin user + 7 sample projects + 2 sample enquiries
+npm run dev                    # Starts API at http://localhost:5000/api/v1 and @AngaarLabsBot
+```
+
+### 2. Frontend Setup
+```bash
+cd frontend
+npm install
+cp .env.example .env.local     # NEXT_PUBLIC_API_URL=http://localhost:5000/api/v1
+npm run dev                    # Starts Next.js at http://localhost:3000
+```
+
+---
 
 ## Standalone Figma Export
 `figma-export/` contains the original React + Vite + TypeScript export. It is kept separate from the production `frontend/` Next.js app and does not replace or modify the backend.
@@ -53,22 +101,37 @@ The Vite preview runs at `http://localhost:8443` by default. This folder can be 
 ## Test Credentials
 - **Admin CMS (`/admin`)**: `admin@demo.com` / `Admin@123` (role: `ADMIN`)
 
-## API Endpoints (`/api/v1`)
+---
+
+## API Documentation (`/api/v1`)
 | Method | Endpoint | Access | Purpose |
 |--------|----------|--------|---------|
-| GET | `/health` | Public | Health check |
-| POST | `/contact` | Public (rate-limited) | Validate, store enquiry, send email |
-| GET | `/projects` | Public | List projects with industry/featured/search/pagination |
-| GET | `/projects/:slug` | Public | Single case study + next project |
-| POST | `/auth/login` | Public (rate-limited) | Admin login returning JWT |
-| GET | `/auth/me` | Admin | Verify current admin session |
-| POST | `/projects` | Admin | Create project |
-| PATCH | `/projects/:id` | Admin | Update / publish / feature project |
-| DELETE | `/projects/:id` | Admin | Delete project |
-| GET | `/enquiries` | Admin | List enquiries with status filter |
-| PATCH | `/enquiries/:id` | Admin | Update enquiry status (`NEW \| READ \| REPLIED \| ARCHIVED`) |
-| POST | `/newsletter` | Public (rate-limited) | Subscribe email to newsletter |
+| `GET` | `/health` | Public | API health check |
+| `POST` | `/contact` | Public (rate-limited) | Validate, store enquiry with timing, send Brevo email |
+| `GET` | `/projects` | Public | List projects (`?industry=`, `?featured=`, `?search=`, `?page=`, `?limit=`) |
+| `GET` | `/projects/:slug` | Public | Single case study + `nextProject` |
+| `POST` | `/auth/login` | Public (rate-limited) | Admin login returning JWT |
+| `GET` | `/auth/me` | Admin | Verify current admin session |
+| `POST` | `/projects` | Admin | Create project |
+| `PATCH` | `/projects/:id` | Admin | Update / publish / feature project |
+| `DELETE` | `/projects/:id` | Admin | Delete project |
+| `GET` | `/enquiries` | Admin | List enquiries (filter by `status` or `search`) |
+| `PATCH` | `/enquiries/:id` | Admin | Update enquiry status (`NEW \| READ \| REPLIED \| ARCHIVED`) |
+| `POST` | `/newsletter` | Public (rate-limited) | Subscribe email to newsletter |
+| `POST` | `/ai/chat` | Public (rate-limited) | Gemini AI Concierge with booking & portfolio tools |
+
+---
+
+## Telegram Bot (`@AngaarLabsBot`)
+Start the backend (`npm run dev`), then open [`t.me/AngaarLabsBot`](https://t.me/AngaarLabsBot) in Telegram:
+- `/start` or `/help` — Welcome & command menu
+- `/services` — View studio services & starting prices
+- `/work` — Browse featured case studies from MongoDB
+- `/book` — Start a project booking (saved to MongoDB + triggers Brevo email)
+- `/reset` — Clear conversation history
+
+---
 
 ## Known Limitations
-- Local MongoDB must be running (or `MONGODB_URI` pointed to MongoDB Atlas) for database persistence and `/admin` CMS writes; if the database is offline, public portfolio pages gracefully fall back to the built-in sample dataset.
-- Email notifications log to the server console in development unless `SMTP_HOST`, `SMTP_USER`, and `SMTP_PASS` are configured in `backend/.env`.
+- **Brevo IP Whitelisting**: If Brevo's Authorized IPs security setting is enabled on your Brevo account, your server's IP must be whitelisted at `app.brevo.com/security/authorised_ips` for live transactional emails to deliver.
+- **Offline Fallback**: If MongoDB is unreachable during local testing, public portfolio pages fall back to built-in sample data, while `/admin` CMS and `/contact` persistence require an active MongoDB connection.
