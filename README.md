@@ -42,11 +42,22 @@
 ## Design Note
 The visual language embodies **"angaari"** — fiery, bold, high-contrast, and premium. We paired a deep charcoal base (`#0C0A09`) and warm surface (`#1A1614`) with glowing ember accents (`#F2660A` / `#FF8A1E`) and `Space Grotesk` + `Inter` typography. Motion animates only `transform` and `opacity` at 60fps and respects `prefers-reduced-motion`.
 
+| Token | Hex | Role |
+|-------|-----|------|
+| Base | `#0C0A09` | Charcoal page background (dark-first) |
+| Surface | `#1A1614` | Cards, panels, elevated sections |
+| Ember | `#F2660A` | Primary accent, CTAs, highlights |
+| Flame | `#FF8A1E` | Secondary accent, gradients |
+| Gold Spark | `#FACC15` | Micro-accents, hover glow |
+| Smoke White | `#F5F5F4` | Primary text on dark |
+| Ash | `#A8A29E` | Secondary text |
+
 ---
 
 ## Architecture
 ```text
 paper/
+├── docs/                      # 10 detailed architecture, API, AI, and deployment guides
 ├── frontend/                  # Next.js 15 App Router (port 3000)
 │   ├── src/app/               # /, /about, /story, /work, /work/[slug], /services, /contact, /admin
 │   ├── src/components/        # Hero, HomeSections, Navbar, Footer, AiConcierge, ProjectCard, UI tokens
@@ -85,6 +96,13 @@ cd frontend
 npm install
 cp .env.example .env.local     # NEXT_PUBLIC_API_URL=http://localhost:5000/api/v1
 npm run dev                    # Starts Next.js at http://localhost:3000
+```
+
+### 3. Alternative React/Vite Frontend (`k_frontend/`)
+```bash
+cd k_frontend
+npm install
+npm run dev                    # Starts Vite dev server at http://localhost:5173
 ```
 
 ---
@@ -131,6 +149,30 @@ Start the backend (`npm run dev`), then open [`t.me/AngaarLabsBot`](https://t.me
 - `/work` — Browse featured case studies from MongoDB
 - `/book` — Start a project booking (saved to MongoDB + triggers Brevo email)
 - `/reset` — Clear conversation history
+
+---
+
+## Database Design (MongoDB)
+| Collection | Key Fields |
+|------------|------------|
+| `projects` | `title`, `slug` (unique, indexed), `industry` (`REAL_ESTATE \| CAFE \| CLOTHING \| HEALTHCARE \| CRM \| ECOMMERCE \| OTHER`), `summary`, `problem`, `solution`, `result`, `coverImage`, `gallery[]`, `techStack[]`, `liveUrl`, `clientName`, `year`, `featured`, `isPublished`, `isSample`, `order` |
+| `enquiries` | `name`, `email`, `company`, `budget`, `service`, `timing`, `message`, `status` (`NEW \| READ \| REPLIED \| ARCHIVED`), `createdAt` |
+| `users` | `name`, `email` (unique), `passwordHash` (bcrypt), `role` (`ADMIN`) |
+| `newsletters` | `email` (unique), `createdAt` |
+
+---
+
+## Documentation (`docs/`)
+- [01 — Overview & Architecture](docs/01-overview-and-architecture.md)
+- [02 — Local Setup & Environment](docs/02-local-setup-and-environment.md)
+- [03 — Frontend Architecture](docs/03-frontend-architecture.md)
+- [04 — Design System & UI](docs/04-design-system-and-ui.md)
+- [05 — Backend API Reference](docs/05-backend-api-reference.md)
+- [06 — Database Models & Seeding](docs/06-database-models-and-seeding.md)
+- [07 — Authentication & Security](docs/07-authentication-and-security.md)
+- [08 — AI Concierge & Telegram Bot](docs/08-ai-concierge-and-telegram-bot.md)
+- [09 — Email Notifications (Brevo)](docs/09-email-notifications-brevo.md)
+- [10 — Admin CMS & Deployment](docs/10-admin-cms-and-deployment.md)
 
 ---
 
