@@ -52,7 +52,8 @@ paper/
 │   ├── src/app/               # /, /about, /story, /work, /work/[slug], /services, /contact, /admin
 │   ├── src/components/        # Hero, HomeSections, Navbar, Footer, AiConcierge, ProjectCard, UI tokens
 │   ├── src/content/           # Studio copy & fallback sample projects
-│   └── src/lib/               # Typed API client & types
+│   ├── src/lib/               # Typed API client & types
+│   └── figma-export/          # Standalone Vite app exported from Figma
 ├── k_frontend/                # Standalone React/Vite frontend (port 5173)
 └── backend/                   # Express + MongoDB API (port 5000)
     └── src/
@@ -96,15 +97,15 @@ Vite proxies local API requests to `http://localhost:5000`. For a separately hos
 ---
 
 ## Standalone Figma Export
-`figma-export/` contains the original React + Vite + TypeScript export. It is kept separate from the production `frontend/` Next.js app and does not replace or modify the backend.
+`frontend/figma-export/` contains the complete React + Vite + TypeScript export. It remains an independent app alongside the production Next.js app in `frontend/`; it does not replace or modify that app or the backend.
 
 ```bash
-cd figma-export
+cd frontend/figma-export
 npx --yes pnpm@10.34.3 install --frozen-lockfile
 npx --yes pnpm@10.34.3 dev
 ```
 
-The Vite preview runs at `http://localhost:8443` by default. This folder can be run on its own; its dependencies and lockfile are independent of `frontend/` and `backend/`.
+The Vite preview runs at `http://localhost:8443` by default. Its dependencies and lockfile are independent of the Next.js app, `k_frontend/`, and `backend/`.
 
 ## Test Credentials
 - **Admin CMS (`/admin`)**: `admin@demo.com` / `Admin@123` (role: `ADMIN`)
