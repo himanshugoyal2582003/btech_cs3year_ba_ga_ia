@@ -177,7 +177,10 @@ async function callGemini(contents) {
 
   const data = await res.json();
   if (!res.ok) {
-    console.error('Gemini API error:', data);
+    console.error('[Gemini] Upstream request failed', {
+      status: res.status,
+      code: data?.error?.status || 'UPSTREAM_ERROR',
+    });
     throw new AppError(502, 'AI_UPSTREAM_ERROR', data?.error?.message || 'Gemini service error');
   }
   return data;
@@ -295,7 +298,7 @@ async function runAiConcierge(messages) {
 
     return { reply, actionsTaken, suggestBookingForm: false };
   } catch (err) {
-    console.warn('Gemini fallback activated:', err.message);
+    console.warn('[Gemini] Fallback activated', { code: err.code || err.name || 'ERROR' });
     return runFallbackConcierge(messages);
   }
 }

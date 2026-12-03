@@ -7,7 +7,7 @@ async function sendBrevoEmail({ to, subject, htmlContent, textContent, replyTo }
   const senderName = process.env.BREVO_FROM_NAME || 'The Angaar Labs';
 
   if (!apiKey || !senderEmail) {
-    console.log(`[Brevo:dev] Email skipped (missing BREVO_API_KEY or BREVO_FROM_EMAIL) -> To: ${to} | Subject: ${subject}`);
+    console.info('[Brevo] Email skipped: provider configuration is incomplete');
     return { delivered: false, mode: 'console' };
   }
 
@@ -34,8 +34,7 @@ async function sendBrevoEmail({ to, subject, htmlContent, textContent, replyTo }
   });
 
   if (!response.ok) {
-    const errorText = await response.text();
-    throw new Error(`Brevo API error (${response.status}): ${errorText}`);
+    throw new Error(`Brevo API request failed with status ${response.status}`);
   }
 
   const result = await response.json();
