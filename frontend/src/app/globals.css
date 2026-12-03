@@ -1,0 +1,143 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-base: #0c0a09;
+  --bg-surface: #1a1614;
+  --bg-surface-elevated: #241e1b;
+  --text-primary: #f5f5f4;
+  --text-secondary: #a8a29e;
+  --border-color: rgba(255, 255, 255, 0.09);
+}
+
+html.light {
+  --bg-base: #faf8f6;
+  --bg-surface: #ffffff;
+  --bg-surface-elevated: #f3efec;
+  --text-primary: #14110f;
+  --text-secondary: #57534e;
+  --border-color: rgba(20, 17, 15, 0.1);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Angaar Labs home hero */
+.hero-stage {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  min-height: max(666px, 100svh);
+  align-items: center;
+  overflow: hidden;
+  padding: 112px max(6.65vw, 28px) 90px;
+  background: #0b0a09;
+}
+
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background-image: linear-gradient(to right, rgba(255,255,255,.018) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,.018) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: linear-gradient(to bottom, transparent 4%, #000 22%, #000 82%, transparent 100%);
+}
+
+.hero-ambient {
+  position: absolute;
+  z-index: -1;
+  top: 12%;
+  right: 4%;
+  width: min(42vw, 620px);
+  height: min(42vw, 620px);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,76,20,.2), rgba(130,35,10,.095) 42%, transparent 72%);
+  filter: blur(18px);
+}
+
+.hero-copy { position: relative; z-index: 2; width: 58%; max-width: 760px; }
+.hero-eyebrow { display:flex; align-items:center; gap:10px; margin:0 0 28px; color:#a8a19a; font-size:10px; font-weight:500; letter-spacing:.19em; line-height:1.5; text-transform:uppercase; }
+.hero-eyebrow span { width:5px; height:5px; border-radius:50%; background:#ff5627; box-shadow:0 0 10px #ff5627; }
+.hero-copy h1 { margin:0; color:#f3f1ec; font-family:var(--font-display), sans-serif; font-size:clamp(76px, 9.25vw, 142px); font-weight:600; letter-spacing:-.085em; line-height:.82; }
+.hero-copy h1 em { color:#ff5427; font-style:italic; font-weight:500; }
+.hero-description { margin:30px 0 24px 6vw; color:#aaa49d; font-size:15px; line-height:1.8; }
+.hero-actions { display:flex; align-items:center; gap:28px; margin-left:6vw; }
+.hero-primary { display:inline-flex; min-height:46px; align-items:center; gap:28px; padding:0 18px; border-radius:999px; background:#ff5427; color:white; font-size:11px; font-weight:600; text-decoration:none; box-shadow:0 6px 28px rgba(255,75,31,.2); transition:transform .2s, background .2s; }
+.hero-primary:hover { transform:translateY(-2px); background:#ff6a39; }
+.hero-primary svg { transition:transform .2s; }
+.hero-primary:hover svg { transform:translateX(3px); }
+.hero-secondary { display:inline-flex; align-items:center; gap:8px; color:#e4e0da; font-size:11px; font-weight:500; text-decoration:none; }
+.hero-secondary svg { color:#ff5427; }
+.hero-planet { position:absolute; top:15%; right:2%; width:min(46vw, 620px); aspect-ratio:1.12; }
+.hero-planet-glow { position:absolute; left:18%; right:10%; bottom:13%; height:12%; border-radius:50%; background:rgba(255,67,19,.4); filter:blur(24px); }
+.hero-orbits { position:absolute; inset:0; width:100%; height:100%; overflow:visible; }
+.hero-orbits ellipse, .hero-orbits path { stroke:rgba(255,114,58,.25); stroke-width:1; }
+.hero-orbits path { stroke:rgba(255,107,51,.18); }
+.hero-orbits circle { fill:#ff7b38; filter:drop-shadow(0 0 5px #ff6a29); }
+.hero-planet-sphere { position:absolute; top:25%; left:24%; width:40%; aspect-ratio:1; overflow:hidden; border-radius:50%; background:radial-gradient(ellipse at 30% 24%, #ff9a58 0%, #ff5427 25%, #d53713 58%, #48170e 100%); box-shadow:inset -25px -6px 40px rgba(22,8,4,.72), inset 12px 8px 28px rgba(255,181,116,.38), 0 0 50px rgba(255,65,22,.18); }
+.hero-planet-lines { position:absolute; inset:0; border-radius:50%; background:repeating-radial-gradient(ellipse at 38% 41%, transparent 0 8px, rgba(255,213,173,.09) 9px 10px); opacity:.8; }
+.hero-planet-shade { position:absolute; inset:0; border-radius:50%; background:linear-gradient(100deg, transparent 43%, rgba(27,9,5,.22) 75%, rgba(20,7,4,.65)); }
+.hero-planet-ridge { position:absolute; z-index:1; top:33%; left:-8%; width:65%; height:15%; transform:rotate(10deg); border-radius:50%; border-top:8px solid rgba(83,26,12,.68); filter:blur(2px); box-shadow:0 -4px 8px rgba(255,191,132,.38); }
+.hero-planet-ridge-two { top:60%; left:26%; width:82%; height:18%; transform:rotate(-37deg); border-top-width:10px; opacity:.8; }
+.hero-planet-caption { position:absolute; right:5%; bottom:9%; color:rgba(210,159,134,.4); font-size:7px; letter-spacing:.22em; }
+.hero-footer { position:absolute; right:4%; bottom:24px; left:4%; display:flex; align-items:center; justify-content:space-between; color:rgba(203,196,188,.42); font-size:7px; letter-spacing:.2em; text-transform:uppercase; }
+.hero-footer span { display:flex; align-items:center; gap:14px; }
+.hero-footer i { display:inline-block; width:34px; height:1px; background:rgba(203,196,188,.25); }
+.hero-scroll-arrow { position:absolute; left:50%; color:#ff5427; }
+
+@media (max-width: 700px) {
+  .hero-stage { min-height: min(780px, 100svh); padding:120px 26px 92px; align-items:flex-start; }
+  .hero-copy { width:100%; margin-top:9vh; }
+  .hero-eyebrow { max-width:290px; font-size:8px; letter-spacing:.15em; }
+  .hero-copy h1 { font-size:clamp(64px, 16vw, 100px); }
+  .hero-description, .hero-actions { margin-left:0; }
+  .hero-description { max-width:310px; font-size:13px; }
+  .hero-planet { top:auto; right:-8%; bottom:7%; width:min(76vw, 390px); opacity:.72; }
+  .hero-primary { min-height:44px; gap:16px; }
+  .hero-actions { gap:18px; }
+  .hero-footer { bottom:22px; }
+  .hero-footer span:last-child { display:none; }
+}
+
+::selection {
+  background-color: #f2660a;
+  color: #ffffff;
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-base);
+}
+::-webkit-scrollbar-thumb {
+  background: #3b2a22;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #f2660a;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
