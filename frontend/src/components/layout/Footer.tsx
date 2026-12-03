@@ -96,6 +96,7 @@ export function Footer() {
                 <li><Link href="/about" className="hover:text-ember-flame transition-colors">About Us</Link></li>
                 <li><Link href="/story" className="hover:text-ember-flame transition-colors">Our Story</Link></li>
                 <li><Link href="/work" className="hover:text-ember-flame transition-colors">Our Work</Link></li>
+                <li><Link href="/contact" className="hover:text-ember-flame transition-colors">Contact</Link></li>
                 <li><Link href="/admin" className="hover:text-ember-flame transition-colors">Admin CMS</Link></li>
               </ul>
             </div>

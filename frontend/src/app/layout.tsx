@@ -5,6 +5,7 @@ import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
 import { CustomCursor, ScrollProgress } from '@/components/ui/ScrollProgress';
 import { AiConcierge } from '@/components/ui/AiConcierge';
+import { PageTransition } from '@/components/layout/PageTransition';
 
 const displayFont = Space_Grotesk({
   subsets: ['latin'],
@@ -46,7 +47,9 @@ export default function RootLayout({
         <ScrollProgress />
         <CustomCursor />
         <Navbar />
-        <main className="min-h-screen">{children}</main>
+        <main className="min-h-screen">
+          <PageTransition>{children}</PageTransition>
+        </main>
         <Footer />
         <AiConcierge />
       </body>
