@@ -4,6 +4,7 @@ const { Enquiry, ENQUIRY_STATUSES } = require('../models/Enquiry');
 const { authenticate, requireRole } = require('../middlewares/auth');
 const { validateBody } = require('../middlewares/validate');
 const { AppError, sendSuccess } = require('../utils/apiResponse');
+const { escapeRegex } = require('../utils/search');
 
 const router = express.Router();
 
@@ -24,10 +25,10 @@ router.get('/', authenticate, requireRole('ADMIN'), async (req, res, next) => {
     }
     if (search) {
       filter.$or = [
-        { name: { $regex: search, $options: 'i' } },
-        { email: { $regex: search, $options: 'i' } },
-        { company: { $regex: search, $options: 'i' } },
-        { service: { $regex: search, $options: 'i' } },
+        { name: { $regex: escapeRegex(search), $options: 'i' } },
+        { email: { $regex: escapeRegex(search), $options: 'i' } },
+        { company: { $regex: escapeRegex(search), $options: 'i' } },
+        { service: { $regex: escapeRegex(search), $options: 'i' } },
       ];
     }
 

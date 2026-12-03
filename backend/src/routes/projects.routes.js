@@ -4,6 +4,7 @@ const { Project, INDUSTRIES } = require('../models/Project');
 const { validateBody } = require('../middlewares/validate');
 const { authenticate, optionalAuthenticate, requireRole } = require('../middlewares/auth');
 const { AppError, sendSuccess } = require('../utils/apiResponse');
+const { escapeRegex } = require('../utils/search');
 
 const router = express.Router();
 
@@ -71,10 +72,10 @@ router.get('/', optionalAuthenticate, async (req, res, next) => {
     }
     if (search) {
       filter.$or = [
-        { title: { $regex: search, $options: 'i' } },
-        { summary: { $regex: search, $options: 'i' } },
-        { clientName: { $regex: search, $options: 'i' } },
-        { techStack: { $elemMatch: { $regex: search, $options: 'i' } } },
+        { title: { $regex: escapeRegex(search), $options: 'i' } },
+        { summary: { $regex: escapeRegex(search), $options: 'i' } },
+        { clientName: { $regex: escapeRegex(search), $options: 'i' } },
+        { techStack: { $elemMatch: { $regex: escapeRegex(search), $options: 'i' } } },
       ];
     }
 
