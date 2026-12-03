@@ -1,4 +1,5 @@
 const BREVO_ENDPOINT = 'https://api.brevo.com/v3/smtp/email';
+const { escapeHtml } = require('./html');
 
 async function sendBrevoEmail({ to, subject, htmlContent, textContent, replyTo }) {
   const apiKey = process.env.BREVO_API_KEY;
@@ -44,6 +45,13 @@ async function sendBrevoEmail({ to, subject, htmlContent, textContent, replyTo }
 async function sendEnquiryNotification(enquiry) {
   const studioEmail =
     process.env.STUDIO_EMAIL || process.env.BREVO_FROM_EMAIL || 'himanshu.goyal.arain@gmail.com';
+  const name = escapeHtml(enquiry.name);
+  const email = escapeHtml(enquiry.email);
+  const company = escapeHtml(enquiry.company || 'N/A');
+  const service = escapeHtml(enquiry.service);
+  const timing = escapeHtml(enquiry.timing || 'Flexible');
+  const budget = escapeHtml(enquiry.budget);
+  const message = escapeHtml(enquiry.message);
 
   // 1. Notify the studio
   const studioRes = await sendBrevoEmail({
@@ -64,14 +72,14 @@ async function sendEnquiryNotification(enquiry) {
     htmlContent: `
       <div style="font-family:Inter,Arial,sans-serif;background:#0C0A09;color:#F5F5F4;padding:28px;border-radius:12px;border:1px solid #292524;">
         <h2 style="color:#F2660A;margin-top:0;">New Project Enquiry — The Angaar Labs</h2>
-        <p><strong>Name:</strong> ${enquiry.name}</p>
-        <p><strong>Email:</strong> ${enquiry.email}</p>
-        <p><strong>Company:</strong> ${enquiry.company || 'N/A'}</p>
-        <p><strong>Service:</strong> ${enquiry.service}</p>
-        <p><strong>Preferred Timing:</strong> ${enquiry.timing || 'Flexible'}</p>
-        <p><strong>Budget:</strong> ${enquiry.budget}</p>
+        <p><strong>Name:</strong> ${name}</p>
+        <p><strong>Email:</strong> ${email}</p>
+        <p><strong>Company:</strong> ${company}</p>
+        <p><strong>Service:</strong> ${service}</p>
+        <p><strong>Preferred Timing:</strong> ${timing}</p>
+        <p><strong>Budget:</strong> ${budget}</p>
         <hr style="border-color:#292524;margin:16px 0;" />
-        <p style="white-space:pre-line;"><strong>Requirements / Brief:</strong><br/>${enquiry.message}</p>
+        <p style="white-space:pre-line;"><strong>Requirements / Brief:</strong><br/>${message}</p>
       </div>
     `,
   });
@@ -84,8 +92,8 @@ async function sendEnquiryNotification(enquiry) {
       textContent: `Hi ${enquiry.name},\n\nThanks for reaching out to The Angaar Labs about ${enquiry.service}. Our team will review your brief and reply within 24 hours.\n\n— The Angaar Labs`,
       htmlContent: `
         <div style="font-family:Inter,Arial,sans-serif;background:#0C0A09;color:#F5F5F4;padding:28px;border-radius:12px;border:1px solid #292524;">
-          <h2 style="color:#FF8A1E;margin-top:0;">Thanks, ${enquiry.name}!</h2>
-          <p>We received your enquiry for <strong>${enquiry.service}</strong> (${enquiry.budget}).</p>
+          <h2 style="color:#FF8A1E;margin-top:0;">Thanks, ${name}!</h2>
+          <p>We received your enquiry for <strong>${service}</strong> (${budget}).</p>
           <p>Our founders (Naman & DK) review every brief personally and will get back to you within <strong>24 hours</strong> with next steps.</p>
           <p style="margin-top:24px;color:#A8A29E;font-size:13px;">— The Angaar Labs · Mathura, India</p>
         </div>
