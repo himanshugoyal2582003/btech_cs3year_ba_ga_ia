@@ -5,14 +5,14 @@
 ## Team
 | Name | Roll No. | GitHub | Primary responsibility |
 |------|----------|--------|------------------------|
-| Himanshu Goyal | — | [@himanshugoyal2582003](https://github.com/himanshugoyal2582003) | Full-Stack Architecture, UI/Motion, Backend, AI & Bot |
+| Himanshu Goyal | 2415000685 | [@himanshugoyal2582003](https://github.com/himanshugoyal2582003) | Full-Stack Architecture, UI/Motion, Backend, AI & Bot |
 
 ## Live Links
 - **Frontend**: `http://localhost:3000` (deploy on Vercel / Netlify)
 - **Backend API**: `http://localhost:5000/api/v1` (deploy on Render / Railway)
 - **Telegram Bot**: [`t.me/AngaarLabsBot`](https://t.me/AngaarLabsBot)
 - **Repository**: [btech_cs3year_ba_ga_ia](https://github.com/himanshugoyal2582003/btech_cs3year_ba_ga_ia)
-
+- **Figma**: [Project UI Design](https://www.figma.com/design/nUDNcstJiofjTRdmgMN0rj/Untitled?node-id=0-1&t=W6OeS25VQZUnPkSE-0)
 ---
 
 ## Tech Stack
